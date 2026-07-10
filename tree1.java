@@ -68,6 +68,28 @@ public class tree1 {
         return root1.data==root2.data && isMirror(root1.left, root2.right)&&isMirror(root1.right, root2.left);
     }
 
+    static int height(Node root){
+        if (root==null) {
+            return 0;
+        }
+        int left= height(root.left);
+        int right= height(root.right);
+
+        return Math.max(left, right)+1;
+    }
+
+    static int d=0;
+    static int diameter(Node root ){
+        if (root==null){
+            return 0;
+        }
+        int leftdiameter=diameter(root.left);
+        int rightdiameter=diameter(root.right);
+
+        d=Math.max(d,leftdiameter+rightdiameter+1);
+        return Math.max(leftdiameter, rightdiameter)+1;
+        
+    }
 
     static void preorder(Node root){
         if(root==null){
@@ -117,18 +139,16 @@ public class tree1 {
 
     public static void main(String[] args) {
         
-        Integer[] arr={1,2,3,4,5,6,null};
-        Node root=buildTree(arr);
 
-        System.out.println(issymmetric(root, root));
-        
+        Node root=new Node(1);
+        root.left=new Node(2);
+        root.right=new Node(3);
+        root.left.left=new Node(4);
+        root.left.right=new Node(5);
+        root.right.left=new Node(6);
 
-        // Node root=new Node(1);
-        // root.left=new Node(2);
-        // root.right=new Node(3);
-        // root.left.left=new Node(4);
-        // root.left.right=new Node(5);
-        // root.right.left=new Node(6);
+        diameter(root);
+        System.out.println(d);
 
         // preorder(root);
         // System.out.println();
