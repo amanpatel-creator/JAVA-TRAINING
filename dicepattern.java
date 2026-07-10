@@ -14,7 +14,7 @@ public class dicepattern {
                 System.out.print((char)(j+2));
                 j+=3;
             }
-            System.out.println(" ");
+            System.out.println();
         }
     }
 }

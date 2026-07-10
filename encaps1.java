@@ -56,8 +56,8 @@ public class encaps1 {
     public static void main(String[] args) {
         Student s=new Student(101,"Aman Patel",21,"G");
         
-        
+
         s.callsleep();
         s.callstudy();
     }
-}
+}   

@@ -1,50 +1,49 @@
 import java.util.Scanner;
-
 class Travel {
-    private int regno;
-    private String agencyname;
-    private String packagetype;
-    private int price;
-    private boolean flightfacility;
+    private int regNo;
+    private String agencyName;
+    private String packageType;
+    private int Price;
+    private boolean flightFacility;
 
     public int getregno(){
-        return regno;
+        return this.regNo;
     }
-    public void setregno(int regno){
-        this.regno=regno;
+    public void setregno(int regNo){
+        this.regNo=regNo;
     }
-    public String getagencyname(){
-        return agencyname;
+    public String getagencyName(){
+        return this.agencyName;
     }
-    public void setagencyname(String agencyname){
-        this.agencyname=agencyname;
+    public void setagencyName(String agencyName){
+        this.agencyName=agencyName;
     }
-      public String packagetype(){
-        return packagetype;
+      public String getpackageType(){
+        return this.packageType;
     }
-    public void packagetype(String packagetype){
-        this.packagetype=packagetype;
+    public void setpackageType(String packageType){
+        this.packageType=packageType;
     }
-      public int price(){
-        return price;
+      public int getPrice(){
+        return this.Price;
     }
-    public void price(int price){
-        this.price=price;
+    public void setPrice(int Price){
+        this.Price=Price;
     }
-      public boolean flightfacility(){
-        return flightfacility;
+      public boolean getflightFacility(){
+        return this.flightFacility;
     }
-    public void flightfacility(boolean flightfacility){
-        this.flightfacility=flightfacility;
+    public void setflightFacility(boolean flightFacility){
+        this.flightFacility=flightFacility;
     }
 
 
-    Travel(int regno,String agencyname,String packagetype,int price,boolean flightfacility){
-        this.regno=regno;
-        this.agencyname=agencyname;
-        this.packagetype=packagetype;
-        this.price=price;
-        this.flightfacility=flightfacility;
+    Travel(int regNo,String agencyName,String packageType,int Price,boolean flightFacility){
+        this.regNo=regNo;
+        this.agencyName=agencyName;
+        this.packageType=packageType;
+        this.Price=Price;
+        this.flightFacility=flightFacility;
     }  
 }
 
@@ -52,16 +51,16 @@ public class travelagencies {
     static int findAgencyWithHighestPackagePrice(Travel[] arr){
         int max=0;
         for(Travel agency:arr){
-            if(agency.getprice()>max){
-                max=agency.getprice();
+            if(agency.getPrice()>max){
+                max=agency.getPrice();
             }
         }
         return max;
     }
 
-    static Travel agencyDetailsForGivenAndType(Travel[]arr,int regno,String packagetype){
+    static Travel agencyDetailsForGivenAndType(Travel[]arr,int regNo,String packageType){
         for(Travel agency:arr){
-            if(agency.isflightfacility()&& agency.getregno()=regno&&agency.getpackagetype().equalsIgnoreCase(packagetype)){
+            if(agency.getflightFacility() && agency.getregno()==regNo && agency.getpackageType().equalsIgnoreCase(packageType)){
                 return agency;
             }
         }
@@ -76,26 +75,26 @@ public class travelagencies {
         int n=sc.nextInt();
         Travel[] arr=new Travel[n];
         for(int i=0;i<n;i++){
-            int regno= sc.nextInt();
+            int regNo= sc.nextInt();
             sc.nextLine();
-            String agencyname=sc.nextLine();
-            String packagetype= sc.nextLine();
-            int price=sc.nextInt();
-            boolean flightfacility=sc.nextBoolean();
+            String agencyName=sc.nextLine();
+            String packageType= sc.nextLine();
+            int Price=sc.nextInt();
+            boolean flightFacility=sc.nextBoolean();
 
-           Travel t=new Travel(regno,agencyname,packagetype,price,flightfacility);
+           Travel t=new Travel(regNo,agencyName,packageType,Price,flightFacility);
             arr[i]=t;
         }
-        int regno=sc.nextInt();
+        int regNo=sc.nextInt();
         sc.nextLine();
-        String packagetype=sc.nextLine();
+        String packageType=sc.nextLine();
         System.out.println(" ------------\nOutput\n------------");
 
         int highestprice=findAgencyWithHighestPackagePrice(arr);
-        travelagencies agency= agencyDetailsForGivenAndType(arr, regno, packagetype);
+       Travel agency= agencyDetailsForGivenAndType(arr, regNo, packageType);
         System.out.println(highestprice);
         if(agency!=null){
-            System.out.println(agency.getagencyname()+":"+agency.getprice());
+            System.out.println(agency.getagencyName()+":"+agency.getPrice());
         }
 
     }
